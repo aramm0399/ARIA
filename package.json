@@ -1,0 +1,23 @@
+{
+  "name": "aria",
+  "version": "2.0.0",
+  "description": "A.R.I.A skills and runtime bootstrap for coding agents",
+  "type": "module",
+  "main": ".opencode/plugins/aria.js",
+  "keywords": [
+    "pi-package",
+    "skills",
+    "tdd",
+    "debugging",
+    "collaboration",
+    "workflow"
+  ],
+  "pi": {
+    "extensions": [
+      "./.pi/extensions/aria.ts"
+    ],
+    "skills": [
+      "./skills"
+    ]
+  }
+}
