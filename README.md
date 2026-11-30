@@ -4,8 +4,24 @@ A.R.I.A — плагин для разработки ПО с ИИ-агентам
 
 Текущая версия пакета — **2.0.0**. [Примечания к версии](RELEASE-NOTES.md).
 
+## Быстрый старт в Codex
+
+1. В терминале подключите каталог A.R.I.A.
+
+   ```bash
+   codex plugin marketplace add aramm0399/ARIA
+   ```
+
+2. Откройте **Плагины → A.R.I.A Dev** в приложении Codex и установите **A.R.I.A** (`aria@aria-dev`). Если каталог ещё не появился, перезапустите приложение.
+3. Откройте новый чат в своём Git-проекте и дайте агенту небольшую задачу.
+
+   > Разбери задачу с A.R.I.A. Сначала уточни, каким должен быть результат, и предложи, как его проверить. Начинай менять код после того, как согласуем план.
+
+Для других клиентов см. [установку](#установка).
+
 ## Содержание
 
+- [Быстрый старт в Codex](#быстрый-старт-в-codex)
 - [Как это работает](#как-это-работает)
 - [Установка](#установка)
   - [Claude Code](#claude-code)
@@ -31,7 +47,7 @@ A.R.I.A — плагин для разработки ПО с ИИ-агентам
 - [Участие в разработке](#участие-в-разработке)
 - [Обновление](#обновление)
 - [Лицензия](#лицензия)
-- [Телеметрия визуального помощника](#телеметрия-визуального-помощника)
+- [Логотип визуального помощника](#логотип-визуального-помощника)
 
 ## Как это работает
 
@@ -43,14 +59,14 @@ A.R.I.A — плагин для разработки ПО с ИИ-агентам
 
 ## Установка
 
-Установите A.R.I.A отдельно в каждом клиенте, которым пользуетесь. В примерах для GitHub замените `OWNER/REPO` на владельца и имя репозитория, где размещена ваша копия A.R.I.A.
+Выберите клиент, в котором работаете. В командах ниже указан адрес этого репозитория. Если устанавливаете плагин из своего форка, укажите адрес форка.
 
 ### Claude Code
 
 Подключите каталог плагинов этой копии и установите A.R.I.A.
 
 ```text
-/plugin marketplace add OWNER/REPO
+/plugin marketplace add aramm0399/ARIA
 /plugin install aria@aria-dev
 ```
 
@@ -59,7 +75,7 @@ A.R.I.A — плагин для разработки ПО с ИИ-агентам
 Установите плагин из своего репозитория.
 
 ```bash
-agy plugin install https://github.com/OWNER/REPO
+agy plugin install https://github.com/aramm0399/ARIA
 ```
 
 Antigravity показывает описания установленных навыков. Описание `using-aria` подсказывает модели загрузить инструкции A.R.I.A в начале сессии. Для обновления повторите команду установки.
@@ -70,13 +86,16 @@ Antigravity показывает описания установленных н�
 
 ### Codex CLI
 
-В корне репозитория зарегистрируйте локальный каталог и установите плагин. Последняя команда показывает список установленных плагинов.
+Если вы работаете с локальной копией, зарегистрируйте каталог из папки репозитория.
 
-```powershell
+```bash
+git clone https://github.com/aramm0399/ARIA.git
+cd ARIA
 codex plugin marketplace add .
-codex plugin add aria@aria-dev
-codex plugin list
+codex plugin marketplace list
 ```
+
+Затем установите **A.R.I.A** из **A.R.I.A Dev** в приложении Codex. [Документация Codex по локальным каталогам](https://developers.openai.com/plugins/build/plugins).
 
 ### Cursor
 
@@ -91,7 +110,7 @@ codex plugin list
 Установите плагин. Для последующих обновлений используйте вторую команду.
 
 ```bash
-devin plugins install OWNER/REPO
+devin plugins install aramm0399/ARIA
 devin plugins update aria
 ```
 
@@ -100,7 +119,7 @@ devin plugins update aria
 Добавьте каталог и установите плагин.
 
 ```bash
-droid plugin marketplace add https://github.com/OWNER/REPO
+droid plugin marketplace add https://github.com/aramm0399/ARIA
 droid plugin install aria@aria-dev
 ```
 
@@ -109,7 +128,7 @@ droid plugin install aria@aria-dev
 Установите расширение. Для последующих обновлений используйте вторую команду.
 
 ```bash
-gemini extensions install https://github.com/OWNER/REPO
+gemini extensions install https://github.com/aramm0399/ARIA
 gemini extensions update aria
 ```
 
@@ -118,7 +137,7 @@ gemini extensions update aria
 Подключите каталог и установите плагин.
 
 ```bash
-copilot plugin marketplace add OWNER/REPO
+copilot plugin marketplace add aramm0399/ARIA
 copilot plugin install aria@aria-dev
 ```
 
@@ -131,7 +150,7 @@ copilot plugin install aria@aria-dev
 Откройте менеджер командой `/plugins` и выберите **Marketplace → A.R.I.A**, если эта копия доступна в подключённом каталоге. Можно также установить плагин напрямую из своего репозитория.
 
 ```text
-/plugins install https://github.com/OWNER/REPO
+/plugins install https://github.com/aramm0399/ARIA
 ```
 
 [Подробная инструкция для Kimi Code](docs/README.kimi.md).
@@ -145,7 +164,7 @@ copilot plugin install aria@aria-dev
 Установите A.R.I.A как пакет Pi из своего репозитория.
 
 ```bash
-pi install git:github.com/OWNER/REPO
+pi install git:github.com/aramm0399/ARIA
 ```
 
 Для разработки самого плагина загрузите локальную копию как временный пакет.
@@ -161,7 +180,7 @@ pi -e /path/to/aria
 Qwen Code поддерживает установку из каталогов Claude Code. Выполните команду и выберите `aria`, когда появится запрос. Для последующих обновлений используйте вторую команду.
 
 ```bash
-qwen extensions install OWNER/REPO
+qwen extensions install aramm0399/ARIA
 qwen extensions update aria
 ```
 
@@ -170,7 +189,7 @@ qwen extensions update aria
 Установите и включите плагин.
 
 ```bash
-hermes plugins install OWNER/REPO --enable
+hermes plugins install aramm0399/ARIA --enable
 ```
 
 Перезапустите активные сессии Hermes. При сжатии контекста в длинной сессии Hermes может потерять начальные инструкции A.R.I.A. Если навыки перестали срабатывать, откройте новую сессию.
@@ -187,7 +206,7 @@ muse plugins approve aria
 Для установки после клонирования используйте следующие команды.
 
 ```bash
-git clone https://github.com/OWNER/REPO.git aria
+git clone https://github.com/aramm0399/ARIA.git aria
 muse plugins install ./aria
 muse plugins approve aria
 ```
